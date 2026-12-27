@@ -1,0 +1,1414 @@
+{
+    "terms":  [
+                  {
+                      "term":  "algorithm",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A step-by-step set of rules or instructions a computer follows to solve a problem or make a decision.",
+                      "example":  "The recommendation algorithm decides which video plays next."
+                  },
+                  {
+                      "term":  "latency",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "The delay between sending a request and receiving a response, usually measured in milliseconds.",
+                      "example":  "Lower latency makes voice calls and AI assistants feel instant."
+                  },
+                  {
+                      "term":  "bandwidth",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "The maximum amount of data that can travel over an internet connection in a given time. Figuratively, someone\u0027s available mental time or energy.",
+                      "example":  "I don\u0027t have the bandwidth to take on another project this week."
+                  },
+                  {
+                      "term":  "neural network",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A type of AI system loosely inspired by the human brain that learns patterns from large amounts of data.",
+                      "example":  "Modern image and speech recognition rely on deep neural networks."
+                  },
+                  {
+                      "term":  "large language model",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "An AI model trained on vast amounts of text to understand, summarize, translate, and generate human-like language.",
+                      "example":  "A large language model can draft emails or explain complex concepts."
+                  },
+                  {
+                      "term":  "machine learning",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A branch of AI where computers learn from examples and improve automatically without being explicitly programmed for every rule.",
+                      "example":  "Spam filters use machine learning to spot suspicious emails."
+                  },
+                  {
+                      "term":  "open source",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Software whose underlying source code is publicly available for anyone to inspect, use, modify, and share.",
+                      "example":  "Linux is one of the most successful open source projects in history."
+                  },
+                  {
+                      "term":  "api",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Application Programming Interface â€” a messenger that lets two software apps talk to each other and share data.",
+                      "example":  "The weather app pulls live forecasts using a public API."
+                  },
+                  {
+                      "term":  "scalability",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "The ability of a system or business to handle rapid growth in users or workload without breaking or slowing down.",
+                      "example":  "Cloud servers offer high scalability during sudden traffic spikes."
+                  },
+                  {
+                      "term":  "encryption",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Scrambling readable data into a secret code so only someone with the right key can read it.",
+                      "example":  "End-to-end encryption keeps your private messages unreadable to outsiders."
+                  },
+                  {
+                      "term":  "hallucination",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "In AI, when a model confidently generates information, facts, or citations that are completely false or invented.",
+                      "example":  "Always double-check statistics because AI models can experience hallucinations."
+                  },
+                  {
+                      "term":  "inference",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "In AI, the step where a trained model actually answers questions or makes predictions on new data. In logic, drawing a conclusion from evidence.",
+                      "example":  "Faster inference chips make AI replies appear much quicker."
+                  },
+                  {
+                      "term":  "tokenization",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Breaking text into small chunks (words or word-pieces) called tokens so an AI model can process it numerically.",
+                      "example":  "Pricing for many AI APIs is calculated after tokenization."
+                  },
+                  {
+                      "term":  "fine-tuning",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Taking an already-trained AI model and training it further on a smaller, specialized dataset for a specific task.",
+                      "example":  "The hospital used fine-tuning to adapt the model to medical terminology."
+                  },
+                  {
+                      "term":  "vector database",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A database that stores information as mathematical coordinates so computers can quickly find things by meaning, not just exact keywords.",
+                      "example":  "A vector database helps search assistants retrieve relevant paragraphs."
+                  },
+                  {
+                      "term":  "bottleneck",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "The single slowest or most congested part of a process or system that limits the speed of everything else.",
+                      "example":  "Slow memory access became the main bottleneck during training."
+                  },
+                  {
+                      "term":  "abstraction",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Hiding complex inner details behind a simpler interface so you can focus on what something does rather than how it works.",
+                      "example":  "A car steering wheel is a simple abstraction over a complex mechanical system."
+                  },
+                  {
+                      "term":  "deterministic",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Always producing the exact same output when given the same input, with no randomness involved.",
+                      "example":  "A calculator is deterministic, while creative writing AI is probabilistic."
+                  },
+                  {
+                      "term":  "probabilistic",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Based on likelihoods and odds rather than guaranteed, fixed outcomes.",
+                      "example":  "Weather forecasts are probabilistic estimates of rain."
+                  },
+                  {
+                      "term":  "monolith",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A single, large, tightly combined software system (or massive organization) where all parts are built and deployed together.",
+                      "example":  "They split the old monolith into smaller, independent services."
+                  },
+                  {
+                      "term":  "microservices",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Building an app as a collection of small, independent services that each do one job and communicate over a network.",
+                      "example":  "Payments, login, and notifications run as separate microservices."
+                  },
+                  {
+                      "term":  "cryptography",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "The science of protecting information and communication using mathematical codes and ciphers.",
+                      "example":  "Online banking relies heavily on modern cryptography."
+                  },
+                  {
+                      "term":  "quantum computing",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "A form of computing using quantum physics (qubits) that can solve certain complex problems far faster than regular computers.",
+                      "example":  "Researchers are exploring quantum computing for drug discovery."
+                  },
+                  {
+                      "term":  "autonomous",
+                      "category":  "Tech \u0026 AI",
+                      "meaning":  "Capable of operating and making decisions independently without constant human control.",
+                      "example":  "Autonomous vehicles rely on sensors to navigate city streets."
+                  },
+                  {
+                      "term":  "inflation",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A general rise in prices over time, which means each unit of money buys less than it used to.",
+                      "example":  "High inflation makes groceries and rent noticeably more expensive."
+                  },
+                  {
+                      "term":  "deflation",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A general drop in prices over time, which can slow the economy when people delay buying items expecting lower prices later.",
+                      "example":  "Central banks try to avoid deflation because it can trigger lower spending."
+                  },
+                  {
+                      "term":  "stagflation",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A difficult economic combination of slow growth, high unemployment, and rising prices all at the same time.",
+                      "example":  "The 1970s energy crisis caused widespread stagflation."
+                  },
+                  {
+                      "term":  "monetary policy",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Actions taken by a country\u0027s central bank â€” like changing interest rates â€” to control inflation and keep the economy steady.",
+                      "example":  "Raising interest rates is a classic tool of tight monetary policy."
+                  },
+                  {
+                      "term":  "fiscal policy",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "How a government adjusts its spending and taxes to influence the economy.",
+                      "example":  "Infrastructure spending is an example of expansionary fiscal policy."
+                  },
+                  {
+                      "term":  "liquidity",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "How quickly and easily an asset can be turned into cash without losing much value.",
+                      "example":  "Cash has high liquidity, while selling a house takes much longer."
+                  },
+                  {
+                      "term":  "opportunity cost",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The value of the next best option you give up whenever you make a choice.",
+                      "example":  "The opportunity cost of spending Saturday scrolling is the book you didn\u0027t read."
+                  },
+                  {
+                      "term":  "compound interest",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Earning interest not just on your original money, but also on the interest you already earned earlier.",
+                      "example":  "Starting to invest early lets compound interest multiply your savings."
+                  },
+                  {
+                      "term":  "amortization",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Paying off a loan or spreading out the cost of an asset gradually through regular scheduled payments over time.",
+                      "example":  "Early mortgage amortization mostly pays interest before reducing principal."
+                  },
+                  {
+                      "term":  "macroeconomics",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The study of the economy as a whole â€” covering inflation, unemployment, GDP, and interest rates.",
+                      "example":  "Podcasts about global markets usually focus on macroeconomics."
+                  },
+                  {
+                      "term":  "microeconomics",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The study of how individuals and single businesses make decisions about prices, spending, and resources.",
+                      "example":  "How a coffee shop sets its latte price falls under microeconomics."
+                  },
+                  {
+                      "term":  "externality",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A side effect (positive or negative) of an activity that affects other people who didn\u0027t choose to be involved or pay for it.",
+                      "example":  "Air pollution from a factory is a classic negative externality."
+                  },
+                  {
+                      "term":  "asymmetry",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "An uneven balance â€” for example, when one side of a deal has much better information, or when upside far exceeds downside.",
+                      "example":  "Information asymmetry happens when a car seller knows defects the buyer doesn\u0027t."
+                  },
+                  {
+                      "term":  "leverage",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Using borrowed money, tools, code, or media to amplify the results of a small amount of effort or capital.",
+                      "example":  "Software gives one person enormous leverage to reach millions."
+                  },
+                  {
+                      "term":  "valuation",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The estimated financial worth of a company, asset, or investment at a given time.",
+                      "example":  "The startup raised money at a 100 million dollar valuation."
+                  },
+                  {
+                      "term":  "fiduciary",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A person or organization legally required to act strictly in your best financial interest, not their own.",
+                      "example":  "Always ask whether a financial advisor is a fiduciary."
+                  },
+                  {
+                      "term":  "arbitrage",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Buying something cheaper in one market and immediately selling it for more in another to lock in a low-risk profit.",
+                      "example":  "Price gaps between exchanges create brief arbitrage opportunities."
+                  },
+                  {
+                      "term":  "diminishing returns",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The point where adding more effort, time, or money starts producing smaller and smaller extra benefit.",
+                      "example":  "Studying for a 10th hour straight often leads to diminishing returns."
+                  },
+                  {
+                      "term":  "sunk cost",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Time, money, or effort already spent that you cannot get back â€” and therefore shouldn\u0027t control future decisions.",
+                      "example":  "Staying in a bad movie just because you bought a ticket is the sunk cost fallacy."
+                  },
+                  {
+                      "term":  "zero-sum game",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A situation where one person\u0027s gain automatically equals another person\u0027s loss, leaving the total pie unchanged.",
+                      "example":  "Poker is a zero-sum game, whereas good trade creates value for both sides."
+                  },
+                  {
+                      "term":  "gdp",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Gross Domestic Product â€” the total monetary value of all goods and services produced inside a country in a given period.",
+                      "example":  "Economists watch quarterly GDP to see if a country is growing."
+                  },
+                  {
+                      "term":  "recession",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A significant, broad slowdown in economic activity lasting months, usually marked by falling spending and rising layoffs.",
+                      "example":  "Families often save more cash when experts warn of a recession."
+                  },
+                  {
+                      "term":  "monopoly",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "A market dominated by a single seller or company with no real competition, giving it power over prices.",
+                      "example":  "Regulators investigate tech giants to prevent harmful monopolies."
+                  },
+                  {
+                      "term":  "diversification",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "Spreading investments across different assets or industries so one bad outcome doesn\u0027t wipe everything out.",
+                      "example":  "Diversification is the financial version of not putting all eggs in one basket."
+                  },
+                  {
+                      "term":  "elasticity",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "How strongly demand for a product changes when its price goes up or down.",
+                      "example":  "Luxury vacations have high elasticity, while essential medicine has low elasticity."
+                  },
+                  {
+                      "term":  "depreciation",
+                      "category":  "Economics \u0026 Finance",
+                      "meaning":  "The gradual drop in an asset\u0027s value over time due to wear, age, or newer alternatives appearing.",
+                      "example":  "A brand-new car loses value quickly through depreciation."
+                  },
+                  {
+                      "term":  "cognitive bias",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "A built-in mental shortcut or blind spot that causes our judgment to drift away from pure logic.",
+                      "example":  "Cognitive biases explain why smart people still make predictable mistakes."
+                  },
+                  {
+                      "term":  "confirmation bias",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The tendency to search for, notice, and remember information that agrees with what you already believe.",
+                      "example":  "Confirmation bias makes people ignore evidence that contradicts their opinion."
+                  },
+                  {
+                      "term":  "cognitive dissonance",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The mental discomfort you feel when you hold two conflicting beliefs, or when your actions clash with your values.",
+                      "example":  "Knowing smoking is harmful while continuing to smoke creates cognitive dissonance."
+                  },
+                  {
+                      "term":  "dunning-kruger",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "A pattern where beginners overestimate their skill because they don\u0027t yet know enough to see what they\u0027re missing.",
+                      "example":  "Early confidence after reading one article is classic Dunning-Kruger."
+                  },
+                  {
+                      "term":  "heuristic",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "A practical mental shortcut or rule of thumb that helps you make quick decisions, even if it isn\u0027t perfect.",
+                      "example":  "Choosing the busiest restaurant is a simple social heuristic."
+                  },
+                  {
+                      "term":  "epistemology",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The branch of philosophy asking how we know what we know â€” what counts as real evidence, truth, or justified belief.",
+                      "example":  "Debates about trusting scientific studies often come down to epistemology."
+                  },
+                  {
+                      "term":  "ontology",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The study of what actually exists and how different categories of things relate to each other.",
+                      "example":  "Philosophers debate the ontology of consciousness and digital minds."
+                  },
+                  {
+                      "term":  "stoicism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "An ancient philosophy focused on staying calm, acting virtuously, and separating what you can control from what you cannot.",
+                      "example":  "Stoicism encourages responding thoughtfully instead of reacting in anger."
+                  },
+                  {
+                      "term":  "existentialism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "A philosophy emphasizing individual freedom, choice, and creating your own meaning in an uncertain world.",
+                      "example":  "Existentialism places responsibility squarely on the choices you make."
+                  },
+                  {
+                      "term":  "utilitarianism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "An ethical view holding that the right action is the one that produces the greatest overall well-being for the most people.",
+                      "example":  "Triage during emergencies often uses utilitarianism to save the most lives."
+                  },
+                  {
+                      "term":  "nihilism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The belief that life has no built-in objective meaning, purpose, or moral truth.",
+                      "example":  "Optimistic nihilism says that if nothing is pre-written, you\u0027re free to enjoy life."
+                  },
+                  {
+                      "term":  "determinism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The idea that every event â€” including human decisions â€” is completely caused by prior events and laws of nature.",
+                      "example":  "Hard determinism challenges the traditional notion of free will."
+                  },
+                  {
+                      "term":  "metacognition",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "Thinking about your own thinking â€” noticing how you learn, reason, and make decisions.",
+                      "example":  "Journaling builds metacognition by helping you spot recurring mental habits."
+                  },
+                  {
+                      "term":  "neuroplasticity",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "The brain\u0027s remarkable ability to rewire itself and form new connections throughout your life when you learn or practice.",
+                      "example":  "Learning an instrument shows neuroplasticity in action."
+                  },
+                  {
+                      "term":  "dopamine",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "meaning":  "A brain chemical tied to motivation, anticipation, and reward-seeking â€” driving us to pursue goals and habits.",
+                      "example":  "Short-form video apps trigger quick dopamine loops."
+                  },
+                  {
+                      "term":  "homeostasis",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "The body\u0027s automatic balancing act to keep internal conditions â€” like temperature and blood sugar â€” stable.",
+                      "example":  "Sweating on a hot day is your body maintaining homeostasis."
+                  },
+                  {
+                      "term":  "circadian rhythm",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "Your body\u0027s internal 24-hour clock that guides sleep, alertness, hormones, and digestion based on light and darkness.",
+                      "example":  "Morning sunlight helps reset your circadian rhythm."
+                  },
+                  {
+                      "term":  "placebo effect",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "When a person experiences a real improvement in symptoms simply because they expect a treatment to work.",
+                      "example":  "Clinical trials test real drugs against sugar pills to account for the placebo effect."
+                  },
+                  {
+                      "term":  "metabolism",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "All the chemical processes your body uses to convert food into energy and keep your cells running.",
+                      "example":  "Regular strength training supports a healthy metabolism."
+                  },
+                  {
+                      "term":  "epigenetics",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "How lifestyle, stress, and environment turn genes \u0027on\u0027 or \u0027off\u0027 without changing the underlying DNA code itself.",
+                      "example":  "Epigenetics explains why identical twins can age differently."
+                  },
+                  {
+                      "term":  "entropy",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "A measure of disorder or randomness. In physics, isolated systems naturally drift from order toward greater entropy over time.",
+                      "example":  "A messy room left alone naturally increases in entropy."
+                  },
+                  {
+                      "term":  "catalyst",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "Something that speeds up a chemical reaction â€” or any event or person that sparks big change quickly.",
+                      "example":  "Enzymes act as biological catalysts inside your cells."
+                  },
+                  {
+                      "term":  "correlation",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "When two things tend to rise or fall together â€” though that alone doesn\u0027t prove one causes the other.",
+                      "example":  "Ice cream sales and sunburns show strong correlation because both peak in summer."
+                  },
+                  {
+                      "term":  "causation",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "A proven cause-and-effect link where changing one thing directly produces a change in another.",
+                      "example":  "Controlled experiments are needed to establish causation."
+                  },
+                  {
+                      "term":  "paradigm shift",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "A fundamental change in how an entire field thinks about a problem or understands reality.",
+                      "example":  "The smartphone caused a massive paradigm shift in personal computing."
+                  },
+                  {
+                      "term":  "empirical",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "Based on real-world observation, experiments, and measurable evidence rather than pure theory or guesses.",
+                      "example":  "Good science demands empirical proof before accepting a claim."
+                  },
+                  {
+                      "term":  "hypothesis",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "An educated, testable prediction proposed as a starting point for investigation.",
+                      "example":  "We tested the hypothesis by running an experiment with two groups."
+                  },
+                  {
+                      "term":  "anecdotal",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "Based on personal stories or isolated experiences rather than broad, systematic data.",
+                      "example":  "His claim is mostly anecdotal and hasn\u0027t been studied in a large group."
+                  },
+                  {
+                      "term":  "longevity",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "Living a long life â€” often paired with \u0027healthspan,\u0027 which means staying healthy during those extra years.",
+                      "example":  "Sleep, exercise, and nutrition are the core pillars of longevity."
+                  },
+                  {
+                      "term":  "autophagy",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "The body\u0027s built-in cellular recycling process that cleans out damaged parts to keep cells healthy.",
+                      "example":  "Fasting research often discusses how autophagy clears cellular debris."
+                  },
+                  {
+                      "term":  "cortisol",
+                      "category":  "Science \u0026 Health",
+                      "meaning":  "The body\u0027s main stress hormone, helpful in short bursts for alertness but draining when chronically high.",
+                      "example":  "Lack of sleep can keep cortisol elevated throughout the day."
+                  },
+                  {
+                      "term":  "moat",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "A durable competitive advantage that protects a company\u0027s profits from rivals, like a castle moat.",
+                      "example":  "Strong brand trust and network effects create a wide business moat."
+                  },
+                  {
+                      "term":  "network effect",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "When a product becomes more valuable to everyone simply because more people use it.",
+                      "example":  "Messaging apps benefit from a powerful network effect."
+                  },
+                  {
+                      "term":  "first principles",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "Breaking a complex problem down to its most basic, undeniable truths and rebuilding a solution from scratch.",
+                      "example":  "Reasoning from first principles avoids blindly copying \u0027how it\u0027s always done.\u0027"
+                  },
+                  {
+                      "term":  "flywheel",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "A self-reinforcing loop where small wins build momentum, making each next win easier and faster.",
+                      "example":  "Lower prices attract more customers, which drives lower costs â€” a classic flywheel."
+                  },
+                  {
+                      "term":  "product-market fit",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "The stage when a product solves a real problem so well that customers eagerly buy it and tell others.",
+                      "example":  "Scaling marketing before product-market fit usually wastes money."
+                  },
+                  {
+                      "term":  "churn",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "The rate at which customers cancel subscriptions or stop using a product over a period of time.",
+                      "example":  "Reducing monthly churn matters just as much as finding new customers."
+                  },
+                  {
+                      "term":  "runway",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "How many months a startup can keep operating before it runs out of cash at its current spending rate.",
+                      "example":  "Cutting expenses extended the company\u0027s runway to 18 months."
+                  },
+                  {
+                      "term":  "burn rate",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "The speed at which a company spends its available cash each month before becoming profitable.",
+                      "example":  "Investors watch burn rate closely during tougher markets."
+                  },
+                  {
+                      "term":  "synergy",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "When two teams, tools, or companies work together to produce a combined result greater than the sum of their parts.",
+                      "example":  "The merger hoped to create synergy between software and hardware teams."
+                  },
+                  {
+                      "term":  "pivot",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "A deliberate change in a company\u0027s product, strategy, or target market based on what it learned from real users.",
+                      "example":  "Instagram started as a check-in app before making a famous pivot to photos."
+                  },
+                  {
+                      "term":  "stakeholder",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "Anyone affected by or invested in a project or company â€” including customers, employees, investors, and communities.",
+                      "example":  "Before launching the redesign, they consulted every key stakeholder."
+                  },
+                  {
+                      "term":  "delegation",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "Assigning responsibility and authority for specific tasks to others so you can focus on higher-leverage work.",
+                      "example":  "Good delegation empowers teammates instead of micromanaging them."
+                  },
+                  {
+                      "term":  "incentive",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "A reward, penalty, or motive that nudges people to behave in a particular way.",
+                      "example":  "If you want to understand an outcome, look at the underlying incentives."
+                  },
+                  {
+                      "term":  "disruption",
+                      "category":  "Business \u0026 Strategy",
+                      "meaning":  "When a newer, simpler, or cheaper innovation overturns an established industry and replaces older leaders.",
+                      "example":  "Streaming brought rapid disruption to traditional DVD rental stores."
+                  },
+                  {
+                      "term":  "nuance",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "A subtle difference or shade of meaning that matters when a topic isn\u0027t strictly black and white.",
+                      "example":  "Online debates often lose the nuance behind complicated policies."
+                  },
+                  {
+                      "term":  "dichotomy",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "A sharp division or contrast between two completely opposite things or ideas.",
+                      "example":  "Work-life balance shouldn\u0027t feel like a false dichotomy."
+                  },
+                  {
+                      "term":  "ubiquitous",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Present, appearing, or found everywhere at the same time.",
+                      "example":  "Smartphones have become ubiquitous across the modern world."
+                  },
+                  {
+                      "term":  "pragmatic",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Dealing with problems in a practical, realistic way based on what actually works rather than pure idealism.",
+                      "example":  "She took a pragmatic approach to shipping the first version on time."
+                  },
+                  {
+                      "term":  "dogmatic",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Stubbornly insisting that your beliefs are the only right ones, without staying open to evidence or discussion.",
+                      "example":  "A good interviewer stays curious rather than dogmatic."
+                  },
+                  {
+                      "term":  "ambiguous",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Unclear or open to more than one possible interpretation.",
+                      "example":  "The contract language was too ambiguous to enforce cleanly."
+                  },
+                  {
+                      "term":  "eloquent",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Fluent, persuasive, and clearly expressed in speech or writing.",
+                      "example":  "He gave an eloquent summary of a very technical subject."
+                  },
+                  {
+                      "term":  "paradox",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "A statement or situation that seems self-contradictory on the surface, yet reveals a surprising truth.",
+                      "example":  "The paradox of choice says having too many options can leave us less happy."
+                  },
+                  {
+                      "term":  "caveat",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "An important warning, exception, or condition to keep in mind about a statement or agreement.",
+                      "example":  "The plan works well, with one major caveat about timing."
+                  },
+                  {
+                      "term":  "consensus",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "General agreement reached by most people in a group or field.",
+                      "example":  "There is broad consensus among scientists on the core facts."
+                  },
+                  {
+                      "term":  "precedent",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "An earlier event, ruling, or action that serves as an example or guide for future decisions.",
+                      "example":  "That court decision set an important legal precedent."
+                  },
+                  {
+                      "term":  "mitigate",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "To make a problem, risk, or negative effect less severe or less painful.",
+                      "example":  "Backups help mitigate the risk of losing critical data."
+                  },
+                  {
+                      "term":  "exacerbate",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "To make a bad situation, problem, or conflict even worse.",
+                      "example":  "Ignoring the warning signs will only exacerbate the delay."
+                  },
+                  {
+                      "term":  "proliferate",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "To increase or spread rapidly in number.",
+                      "example":  "Independent podcasts continue to proliferate every year."
+                  },
+                  {
+                      "term":  "esoteric",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Intended for or understood by only a small group of people with specialized knowledge.",
+                      "example":  "PodHelp translates esoteric jargon into plain English."
+                  },
+                  {
+                      "term":  "jargon",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Specialized words or expressions used by a profession or group that can confuse outsiders.",
+                      "example":  "The report was packed with dense financial jargon."
+                  },
+                  {
+                      "term":  "ephemeral",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Lasting for only a very short time before disappearing.",
+                      "example":  "Social media trends are often surprisingly ephemeral."
+                  },
+                  {
+                      "term":  "inherent",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Existing as a natural, permanent, and inseparable part of something.",
+                      "example":  "There is inherent uncertainty in predicting the future."
+                  },
+                  {
+                      "term":  "arbitrary",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Based on random choice or personal whim rather than a clear reason or rule.",
+                      "example":  "The deadline felt arbitrary instead of tied to a real launch date."
+                  },
+                  {
+                      "term":  "tangible",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Real, clear, and concrete enough to be touched, measured, or directly noticed.",
+                      "example":  "The workshop produced tangible improvements in team speed."
+                  },
+                  {
+                      "term":  "quintessential",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Representing the most perfect or typical example of a quality or category.",
+                      "example":  "That cafÃ© is the quintessential neighborhood hangout."
+                  },
+                  {
+                      "term":  "resilience",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The capacity to recover quickly from setbacks, stress, or unexpected change.",
+                      "example":  "Good sleep and strong relationships build emotional resilience."
+                  },
+                  {
+                      "term":  "trajectory",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The path, direction, or momentum something is moving along over time.",
+                      "example":  "Small daily habits shape the trajectory of your career."
+                  },
+                  {
+                      "term":  "status quo",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The existing state of affairs â€” the way things currently are.",
+                      "example":  "Real innovation usually challenges the status quo."
+                  },
+                  {
+                      "term":  "steelman",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The opposite of a strawman â€” presenting the strongest, fairest version of someone else\u0027s argument before responding.",
+                      "example":  "Try to steelman the opposing view during tough debates."
+                  },
+                  {
+                      "term":  "strawman",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Distorting or oversimplifying an opponent\u0027s argument to make it easier to knock down.",
+                      "example":  "That criticism attacks a strawman instead of what she actually said."
+                  },
+                  {
+                      "term":  "zeitgeist",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The defining spirit, mood, or cultural mindset of a particular era or moment in time.",
+                      "example":  "The documentary perfectly captured the zeitgeist of the early internet."
+                  },
+                  {
+                      "term":  "antithesis",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "The exact opposite of someone or something.",
+                      "example":  "Calm listening is the antithesis of frantic multitasking."
+                  },
+                  {
+                      "term":  "juxtaposition",
+                      "category":  "Podcast Vocabulary",
+                      "meaning":  "Placing two contrasting things side by side to highlight their differences.",
+                      "example":  "The film uses the juxtaposition of silence and loud city noise."
+                  },
+                  {
+                      "term":  "sovereignty",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Supreme authority or full independence of a nation â€” or, personally, ownership over your own decisions and data.",
+                      "example":  "Many countries debate digital sovereignty over cloud data."
+                  },
+                  {
+                      "term":  "jurisdiction",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "The official power or geographical area where a court, government, or law has authority.",
+                      "example":  "International cybercrime often crosses multiple jurisdictions."
+                  },
+                  {
+                      "term":  "geopolitics",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "How geography, resources, and power shape relationships and conflicts between countries.",
+                      "example":  "Energy supplies play a huge role in modern geopolitics."
+                  },
+                  {
+                      "term":  "meritocracy",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "A system where success, jobs, and rewards are earned based on talent and effort rather than wealth or connections.",
+                      "example":  "People debate how close modern education comes to a true meritocracy."
+                  },
+                  {
+                      "term":  "polarization",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "When a group or society splits into two sharply opposing extremes with little middle ground left.",
+                      "example":  "Algorithmic feeds are often blamed for increasing polarization."
+                  },
+                  {
+                      "term":  "bureaucracy",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "A large system of rules, layers, and administrative procedures that can ensure order but often slows decisions down.",
+                      "example":  "Heavy bureaucracy delayed the approval by six months."
+                  },
+                  {
+                      "term":  "accountability",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Being answerable and taking real ownership for your actions, promises, and outcomes.",
+                      "example":  "Clear goals create accountability across the whole team."
+                  },
+                  {
+                      "term":  "lobbying",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Attempting to influence lawmakers or government officials to support specific policies or interests.",
+                      "example":  "Industry lobbying shapes how new regulations are written."
+                  },
+                  {
+                      "term":  "sanctions",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Economic or diplomatic penalties placed on a country or organization to pressure it to change its behavior.",
+                      "example":  "Trade sanctions restrict exports and freeze bank assets."
+                  },
+                  {
+                      "term":  "autonomy",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "The freedom and independence to govern yourself and make your own decisions.",
+                      "example":  "High-performing teams thrive when given clear goals and autonomy."
+                  },
+                  {
+                      "term":  "transparency",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Operating openly so decisions, data, and processes are easy for others to see and verify.",
+                      "example":  "Radical transparency builds trust during a crisis."
+                  },
+                  {
+                      "term":  "due diligence",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Doing thorough research and fact-checking before signing a deal, investing, or making a major commitment.",
+                      "example":  "Always do proper due diligence before joining a new venture."
+                  },
+                  {
+                      "term":  "bilateral",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Involving two sides or two countries working together on an agreement.",
+                      "example":  "They signed a bilateral trade agreement last month."
+                  },
+                  {
+                      "term":  "unilateral",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Done by one side alone without waiting for agreement or approval from others.",
+                      "example":  "A unilateral decision can frustrate partners who weren\u0027t consulted."
+                  },
+                  {
+                      "term":  "hegemony",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Dominant leadership or influence exercised by one country, group, or idea over others.",
+                      "example":  "Historians study shifts in global economic hegemony."
+                  },
+                  {
+                      "term":  "demographics",
+                      "category":  "Law \u0026 Society",
+                      "meaning":  "Statistical characteristics of a population, such as age, income, education, and location.",
+                      "example":  "Changing demographics are reshaping housing and healthcare demand."
+                  },
+                  {
+                      "meaning":  "Ownership share in a company or asset (like stock or home value minus what you owe).",
+                      "term":  "equity",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Early employees often receive equity as part of their pay."
+                  },
+                  {
+                      "meaning":  "A tax a government charges on goods imported from other countries.",
+                      "term":  "tariff",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "A higher tariff makes imported electronics more expensive."
+                  },
+                  {
+                      "meaning":  "Spending more money than you earn or collect in a given period.",
+                      "term":  "deficit",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "A budget deficit happens when government costs exceed tax income."
+                  },
+                  {
+                      "meaning":  "Having more money, supply, or resources left over than you actually need.",
+                      "term":  "surplus",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "They used last year\u0027s budget surplus to pay down debt."
+                  },
+                  {
+                      "meaning":  "Making a protective move or side bet to reduce your risk of losing money.",
+                      "term":  "hedge",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Gold is often bought as a hedge against inflation."
+                  },
+                  {
+                      "meaning":  "The income or percentage return you earn from an investment over time.",
+                      "term":  "yield",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Government bonds offer a steady, predictable yield."
+                  },
+                  {
+                      "meaning":  "The gap between what something costs to make and what you sell it for (profit room).",
+                      "term":  "margin",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Software businesses usually enjoy a high profit margin."
+                  },
+                  {
+                      "meaning":  "An official, careful inspection of financial records, code, or safety practices.",
+                      "term":  "audit",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "The annual audit confirmed all company accounts were accurate."
+                  },
+                  {
+                      "meaning":  "Government-issued money (like dollars or rupees) backed by trust in the government, not gold.",
+                      "term":  "fiat",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Almost every country today uses fiat currency."
+                  },
+                  {
+                      "meaning":  "A group of rival companies that secretly team up to control prices and limit competition.",
+                      "term":  "cartel",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Antitrust laws make forming a price-fixing cartel illegal."
+                  },
+                  {
+                      "meaning":  "Something valuable you promise to a lender so they can take it if you don\u0027t repay a loan.",
+                      "term":  "collateral",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Your house acts as collateral for a mortgage."
+                  },
+                  {
+                      "meaning":  "A slice of a company\u0027s profits paid directly to people who own its shares.",
+                      "term":  "dividend",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "She reinvests every quarterly dividend to buy more stock."
+                  },
+                  {
+                      "meaning":  "A formal loan you give to a government or company in exchange for regular interest payments.",
+                      "term":  "bond",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Bonds are generally less risky than individual stocks."
+                  },
+                  {
+                      "meaning":  "Money or tax breaks given by the government to lower the cost of an industry or product.",
+                      "term":  "subsidy",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Clean energy startups often benefit from a government subsidy."
+                  },
+                  {
+                      "meaning":  "Extra government spending or lower interest rates meant to wake up a slow economy.",
+                      "term":  "stimulus",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "The stimulus package put cash directly into households."
+                  },
+                  {
+                      "meaning":  "Emergency financial rescue given to a failing company or bank so it doesn\u0027t collapse.",
+                      "term":  "bailout",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Taxpayers criticized the massive bank bailout."
+                  },
+                  {
+                      "meaning":  "Return on Investment — how much profit you gained compared to how much money or time you put in.",
+                      "term":  "roi",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "The ad campaign delivered a 3x ROI in one month."
+                  },
+                  {
+                      "meaning":  "Initial Public Offering — the first time a private company sells its shares to the general public.",
+                      "term":  "ipo",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "The startup\u0027s IPO made headlines across Wall Street."
+                  },
+                  {
+                      "meaning":  "Exchange-Traded Fund — a single basket of many stocks or bonds you can buy like one share.",
+                      "term":  "etf",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "An index ETF gives you instant diversification."
+                  },
+                  {
+                      "meaning":  "A measure of a company\u0027s core operating profit before taxes, interest, and accounting write-downs.",
+                      "term":  "ebitda",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Investors compared EBITDA to judge the two businesses fairly."
+                  },
+                  {
+                      "meaning":  "Consumer Price Index — a key tracker showing how fast everyday prices (food, rent, fuel) are rising.",
+                      "term":  "cpi",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "A higher CPI report usually points to hotter inflation."
+                  },
+                  {
+                      "meaning":  "Environmental, Social, and Governance — standards used to judge how responsibly a company behaves.",
+                      "term":  "esg",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Some funds only invest in companies with strong ESG scores."
+                  },
+                  {
+                      "meaning":  "Feeling optimistic and expecting prices or prospects to go up.",
+                      "term":  "bullish",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Analysts turned bullish after the company beat expectations."
+                  },
+                  {
+                      "meaning":  "Feeling cautious or pessimistic and expecting prices or results to go down.",
+                      "term":  "bearish",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "High interest rates made traders bearish on tech stocks."
+                  },
+                  {
+                      "meaning":  "How wildly and rapidly prices swing up and down in a short time.",
+                      "term":  "volatility",
+                      "category":  "Economics \u0026 Finance",
+                      "example":  "Crypto markets are famous for extreme volatility."
+                  },
+                  {
+                      "meaning":  "Key Performance Indicator — a specific number used to track whether a team or goal is succeeding.",
+                      "term":  "kpi",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Daily active users is the product team\u0027s main KPI."
+                  },
+                  {
+                      "meaning":  "Software as a Service — apps you pay a monthly or yearly subscription to use online instead of buying once.",
+                      "term":  "saas",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Most modern work tools like Slack and Notion are SaaS products."
+                  },
+                  {
+                      "meaning":  "Business-to-Business — a company that sells products or services to other companies, not everyday shoppers.",
+                      "term":  "b2b",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Payroll software is a classic B2B industry."
+                  },
+                  {
+                      "meaning":  "Business-to-Consumer — a company that sells directly to individual everyday customers.",
+                      "term":  "b2c",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Streaming apps and coffee chains are B2C businesses."
+                  },
+                  {
+                      "meaning":  "A small, specialized corner of a market with specific needs and less competition.",
+                      "term":  "niche",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "They built a loyal audience by serving a narrow podcast niche."
+                  },
+                  {
+                      "meaning":  "A group of people who share a common starting point or trait, like users who signed up in January.",
+                      "term":  "cohort",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Tracking each cohort shows whether new users stick around longer."
+                  },
+                  {
+                      "meaning":  "Minimum Viable Product — the simplest working version of an idea built quickly to test with real users.",
+                      "term":  "mvp",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Launch an MVP first instead of spending a year polishing features."
+                  },
+                  {
+                      "meaning":  "The process of guiding a brand-new user or employee so they get up to speed smoothly.",
+                      "term":  "onboarding",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Better onboarding cut first-week drop-offs in half."
+                  },
+                  {
+                      "meaning":  "Hiring an outside company or freelancer to handle work instead of doing it inside your team.",
+                      "term":  "outsourcing",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "Many small brands use outsourcing for customer support."
+                  },
+                  {
+                      "meaning":  "When one company buys another company — or the process of winning new customers.",
+                      "term":  "acquisition",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "The acquisition gave them access to a million new users."
+                  },
+                  {
+                      "meaning":  "When two companies combine into a single new business.",
+                      "term":  "merger",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "The merger created the largest airline in the region."
+                  },
+                  {
+                      "meaning":  "How well a company keeps existing customers or employees coming back over time.",
+                      "term":  "retention",
+                      "category":  "Business \u0026 Strategy",
+                      "example":  "High retention is the clearest sign people genuinely love a product."
+                  },
+                  {
+                      "meaning":  "Large Language Model — an AI system trained on huge amounts of text to understand and generate human language.",
+                      "term":  "llm",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Modern chatbots are powered by an LLM under the hood."
+                  },
+                  {
+                      "meaning":  "Retrieval-Augmented Generation — connecting an AI to fresh search/documents so it gives accurate, grounded answers.",
+                      "term":  "rag",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "RAG lets an AI answer questions using your company\u0027s latest files."
+                  },
+                  {
+                      "meaning":  "Graphics Processing Unit — a specialized chip that does thousands of math tasks at once, essential for training AI.",
+                      "term":  "gpu",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Big AI labs buy huge clusters of GPUs."
+                  },
+                  {
+                      "meaning":  "Central Processing Unit — the main general-purpose \u0027brain\u0027 chip inside every computer and phone.",
+                      "term":  "cpu",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "A fast CPU keeps everyday apps snappy."
+                  },
+                  {
+                      "meaning":  "Structured Query Language — the standard language used to ask questions and pull data from databases.",
+                      "term":  "sql",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Analysts write SQL to pull monthly sales reports."
+                  },
+                  {
+                      "meaning":  "Something or someone that acts as a stand-in or middleman for another person, server, or measurement.",
+                      "term":  "proxy",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Test scores are often used as a rough proxy for learning."
+                  },
+                  {
+                      "meaning":  "A blueprint or structure showing how data or ideas are organized and connected.",
+                      "term":  "schema",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Updating the database schema lets us store user notes cleanly."
+                  },
+                  {
+                      "meaning":  "The exact grammar and punctuation rules for writing a programming language (or a sentence).",
+                      "term":  "syntax",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "A missing bracket causes a syntax error."
+                  },
+                  {
+                      "meaning":  "A secret method or mathematical rule used to scramble a message so outsiders can\u0027t read it.",
+                      "term":  "cipher",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Modern apps rely on strong ciphers to keep passwords safe."
+                  },
+                  {
+                      "meaning":  "Hidden beneath the surface — present as a possibility or pattern, but not yet visible or active.",
+                      "term":  "latent",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "AI models store meaning inside a hidden latent space."
+                  },
+                  {
+                      "meaning":  "A list of numbers representing a direction or position — used in AI to capture the meaning of words or images.",
+                      "term":  "vector",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Similar sentences end up with similar vector values."
+                  },
+                  {
+                      "meaning":  "A multi-dimensional grid of numbers that AI models use to crunch huge amounts of data at once.",
+                      "term":  "tensor",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Deep learning frameworks are built around fast tensor math."
+                  },
+                  {
+                      "meaning":  "Bridge software that sits in the middle, connecting two separate apps or systems so they work together.",
+                      "term":  "middleware",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Authentication middleware checks who is logged in before loading data."
+                  },
+                  {
+                      "meaning":  "An automatic ping one app sends to another the instant something happens (like a new payment).",
+                      "term":  "webhook",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "A webhook notifies our server whenever a customer subscribes."
+                  },
+                  {
+                      "meaning":  "Saving a copy of frequently used data nearby so the next time you ask for it, it loads way faster.",
+                      "term":  "caching",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Browser caching keeps websites from re-downloading logos every visit."
+                  },
+                  {
+                      "meaning":  "Crafting clear instructions and examples so an AI gives much better, more useful responses.",
+                      "term":  "prompt engineering",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Simple prompt engineering can double the quality of AI summaries."
+                  },
+                  {
+                      "meaning":  "Making sure an AI system\u0027s goals and behavior safely match what humans actually want and value.",
+                      "term":  "alignment",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "AI alignment research focuses on keeping powerful models helpful and safe."
+                  },
+                  {
+                      "meaning":  "Artificial General Intelligence — a future type of AI able to learn and handle almost any mental task as well as a human.",
+                      "term":  "agi",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Scientists disagree on how many years away AGI really is."
+                  },
+                  {
+                      "meaning":  "An AI-generated video, image, or voice clone made to look or sound convincingly like a real person.",
+                      "term":  "deepfake",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Watermarks are being developed to spot deepfake clips."
+                  },
+                  {
+                      "meaning":  "A security mindset of \u0027never trust automatically, always verify\u0027 — even inside a company\u0027s own network.",
+                      "term":  "zero trust",
+                      "category":  "Tech \u0026 AI",
+                      "example":  "Zero trust requires confirming identity on every single request."
+                  },
+                  {
+                      "meaning":  "An unfair tilt or shortcut in thinking that pulls your judgment away from neutral truth.",
+                      "term":  "bias",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Everyone carries unconscious bias based on past experiences."
+                  },
+                  {
+                      "meaning":  "The core values, character, and credibility behind a person, brand, or speaker.",
+                      "term":  "ethos",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Transparency is central to the company\u0027s ethos."
+                  },
+                  {
+                      "meaning":  "Appealing to emotions, empathy, and personal stories to persuade an audience.",
+                      "term":  "pathos",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Great storytellers balance facts with pathos."
+                  },
+                  {
+                      "meaning":  "Appealing to pure logic, facts, data, and clear reasoning to make a case.",
+                      "term":  "logos",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Her argument leaned heavily on logos and real studies."
+                  },
+                  {
+                      "meaning":  "A basic statement accepted as clearly true without needing proof, used as a starting point.",
+                      "term":  "axiom",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "In geometry, the shortest path between two points is a straight line — an axiom."
+                  },
+                  {
+                      "meaning":  "A core principle, rule, or belief held strongly by a person, group, or movement.",
+                      "term":  "tenet",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Listen before judging is a key tenet of good communication."
+                  },
+                  {
+                      "meaning":  "A strict belief handed down as unquestionable truth, even without fresh evidence.",
+                      "term":  "dogma",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Science progresses by challenging old dogma."
+                  },
+                  {
+                      "meaning":  "Excessive pride or overconfidence that blinds someone and often leads to a downfall.",
+                      "term":  "hubris",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Ignoring warnings out of hubris ruined the launch."
+                  },
+                  {
+                      "meaning":  "Unfair shame or negative judgment attached by society to a condition, choice, or group.",
+                      "term":  "stigma",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Open conversations reduce the stigma around mental health."
+                  },
+                  {
+                      "meaning":  "A deeply distressing experience that leaves a lasting emotional or physical imprint.",
+                      "term":  "trauma",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Therapy helps people process past trauma safely."
+                  },
+                  {
+                      "meaning":  "The deep emotional relief you feel after finally releasing pent-up feelings.",
+                      "term":  "catharsis",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Writing in a journal can bring quiet catharsis."
+                  },
+                  {
+                      "meaning":  "The ability to genuinely understand and feel what another person is going through.",
+                      "term":  "empathy",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Good leadership starts with listening and empathy."
+                  },
+                  {
+                      "meaning":  "Helping others purely out of care for them, without expecting any reward in return.",
+                      "term":  "altruism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Volunteering without publicity is a pure form of altruism."
+                  },
+                  {
+                      "meaning":  "Assuming people are always acting selfishly or dishonestly, rather than trusting good intentions.",
+                      "term":  "cynicism",
+                      "category":  "Psychology \u0026 Philosophy",
+                      "example":  "Healthy skepticism is smart, but constant cynicism is exhausting."
+                  },
+                  {
+                      "meaning":  "When the actual outcome is the funny or surprising opposite of what you expected.",
+                      "term":  "irony",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "The irony is that the time-saving app took hours to set up."
+                  },
+                  {
+                      "meaning":  "An overused theme, plot device, or cliché that keeps showing up in stories or media.",
+                      "term":  "trope",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "The wise mentor disappearing mid-story is a classic movie trope."
+                  },
+                  {
+                      "meaning":  "Literally nearsightedness; figuratively, only thinking about right now and ignoring the long term.",
+                      "term":  "myopia",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "Chasing quick clicks leads to strategic myopia."
+                  },
+                  {
+                      "meaning":  "A period where nothing moves, changes, or grows — stuck in balance or standstill.",
+                      "term":  "stasis",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "The negotiations remained in stasis for months."
+                  },
+                  {
+                      "meaning":  "Turning theory into real-world practice — actually living or applying what you preach.",
+                      "term":  "praxis",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "Reading about kindness is easy; praxis is doing it daily."
+                  },
+                  {
+                      "meaning":  "A fake front or polished outer appearance used to hide what\u0027s really happening inside.",
+                      "term":  "facade",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "Behind the confident facade, the team was overwhelmed."
+                  },
+                  {
+                      "meaning":  "Word for word — repeating something exactly as it was originally said or written.",
+                      "term":  "verbatim",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "The transcript captured her speech verbatim."
+                  },
+                  {
+                      "meaning":  "Felt deeply in your gut or emotions, rather than just understood logically in your head.",
+                      "term":  "visceral",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "The live concert gave him a visceral thrill."
+                  },
+                  {
+                      "meaning":  "Crystal clear, calm, and very easy to understand.",
+                      "term":  "lucid",
+                      "category":  "Podcast Vocabulary",
+                      "example":  "She gave a lucid explanation of quantum physics in five minutes."
+                  },
+                  {
+                      "meaning":  "Gentle and harmless — not dangerous or threatening (often used in medicine).",
+                      "term":  "benign",
+                      "category":  "Science \u0026 Health",
+                      "example":  "The doctor confirmed the lump was completely benign."
+                  },
+                  {
+                      "meaning":  "Lasting a long time or constantly coming back (the opposite of sudden and brief).",
+                      "term":  "chronic",
+                      "category":  "Science \u0026 Health",
+                      "example":  "Chronic stress quietly wears down the immune system."
+                  },
+                  {
+                      "meaning":  "Sudden, sharp, and intense — usually happening quickly over a short time.",
+                      "term":  "acute",
+                      "category":  "Science \u0026 Health",
+                      "example":  "He went to the clinic with acute back pain."
+                  },
+                  {
+                      "meaning":  "A natural protein in your body that speeds up important chemical reactions, like digesting food.",
+                      "term":  "enzyme",
+                      "category":  "Science \u0026 Health",
+                      "example":  "Digestive enzymes break down meals into usable energy."
+                  },
+                  {
+                      "meaning":  "The complete set of DNA instructions inside a living organism.",
+                      "term":  "genome",
+                      "category":  "Science \u0026 Health",
+                      "example":  "Mapping the human genome transformed modern medicine."
+                  },
+                  {
+                      "meaning":  "A precise gene-editing tool scientists use like \u0027molecular scissors\u0027 to cut and fix DNA.",
+                      "term":  "crispr",
+                      "category":  "Science \u0026 Health",
+                      "example":  "CRISPR may one day cure inherited blood diseases."
+                  },
+                  {
+                      "meaning":  "Taking a tiny sample of tissue from the body to check it closely under a microscope.",
+                      "term":  "biopsy",
+                      "category":  "Science \u0026 Health",
+                      "example":  "The biopsy results came back reassuringly clear."
+                  },
+                  {
+                      "meaning":  "The official power to block or reject a decision, law, or proposal.",
+                      "term":  "veto",
+                      "category":  "Law \u0026 Society",
+                      "example":  "The president used a veto to stop the new bill."
+                  },
+                  {
+                      "meaning":  "A specific section or rule written inside a legal contract or agreement.",
+                      "term":  "clause",
+                      "category":  "Law \u0026 Society",
+                      "example":  "Read the cancellation clause before signing a lease."
+                  },
+                  {
+                      "meaning":  "An official government license giving an inventor exclusive rights to make or sell their idea for years.",
+                      "term":  "patent",
+                      "category":  "Law \u0026 Society",
+                      "example":  "The startup filed a patent for its battery design."
+                  },
+                  {
+                      "meaning":  "A fixed minimum or maximum number allowed — like sales targets or import limits.",
+                      "term":  "quota",
+                      "category":  "Law \u0026 Society",
+                      "example":  "The team hit its monthly sales quota ahead of schedule."
+                  },
+                  {
+                      "meaning":  "To officially impose and collect a tax, fee, or fine.",
+                      "term":  "levy",
+                      "category":  "Law \u0026 Society",
+                      "example":  "The city decided to levy a small fee on plastic bags."
+                  },
+                  {
+                      "meaning":  "Legal protection offered by a country to someone fleeing danger or persecution in their homeland.",
+                      "term":  "asylum",
+                      "category":  "Law \u0026 Society",
+                      "example":  "Refugees can apply for asylum under international law."
+                  },
+                  {
+                      "meaning":  "The period someone holds a job or office — or permanent job protection in universities.",
+                      "term":  "tenure",
+                      "category":  "Law \u0026 Society",
+                      "example":  "During her tenure as CEO, revenue tripled."
+                  },
+                  {
+                      "meaning":  "An official order or strong public permission given to a leader to carry out a specific plan.",
+                      "term":  "mandate",
+                      "category":  "Law \u0026 Society",
+                      "example":  "Winning decisively gave the mayor a clear mandate for reform."
+                  }
+              ]
+}

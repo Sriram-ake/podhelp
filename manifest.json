@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "PodHelp — Live Podcast Terminology Translator",
+  "version": "3.0.0",
+  "description": "Elite AI-style terminology companion for YouTube and podcasts. Detects heavy jargon via live captions or built-in voice listening (even without captions!), translates into simple English, and saves every term to your personal dictionary.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://api.dictionaryapi.dev/*",
+    "https://en.wikipedia.org/*",
+    "https://en.wiktionary.org/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "PodHelp v3.0 — Toggle & Dictionary",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*",
+        "https://open.spotify.com/*",
+        "https://podcasts.apple.com/*",
+        "https://play.pocketcasts.com/*",
+        "https://vimeo.com/*",
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dictionary/terms.json",
+        "content/overlay.css",
+        "icons/*"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

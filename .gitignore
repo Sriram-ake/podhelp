@@ -1,0 +1,14 @@
+# Packaged archives (attach to GitHub Releases instead of committing)
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+*.tmp
+node_modules/

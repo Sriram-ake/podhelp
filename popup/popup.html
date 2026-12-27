@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PodHelp v3.0</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="PodHelp" class="logo" />
+        <div>
+          <h1 class="brand-name">PodHelp <span class="ver-badge">v3.0</span></h1>
+          <p class="brand-sub">Captions + Voice · Heavy Terms Only</p>
+        </div>
+      </div>
+
+      <label class="switch" title="Turn PodHelp side popup on or off">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Status + Quick Action Bar -->
+    <section class="status-card">
+      <div class="status-left">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Off — toggle on to start</span>
+      </div>
+      <div class="quick-btns">
+        <button type="button" class="voice-btn" id="btn-voice" title="Listen with microphone — works without captions!">🎙 Voice</button>
+        <button type="button" class="preview-btn" id="btn-preview" title="Preview the side popup on this page">Preview</button>
+      </div>
+    </section>
+
+    <!-- Heavy-Term Threshold -->
+    <section class="threshold-row">
+      <span class="threshold-label">Filter</span>
+      <div class="seg-control" role="group" aria-label="Heavy term threshold">
+        <button type="button" class="seg-btn" data-diff="heavy">Heavy Only</button>
+        <button type="button" class="seg-btn" data-diff="elite">Elite</button>
+        <button type="button" class="seg-btn" data-diff="all">Broad</button>
+      </div>
+    </section>
+
+    <!-- Auto-translate toggle -->
+    <section class="options-row">
+      <label class="checkbox-label">
+        <input type="checkbox" id="toggle-auto" checked />
+        <span>Auto-translate unknown heavy words &amp; save locally</span>
+      </label>
+    </section>
+
+    <!-- Dictionary Section -->
+    <section class="dict-section">
+      <div class="dict-header">
+        <div class="tabs">
+          <button type="button" class="tab is-active" data-tab="saved">Saved <span class="tab-count" id="count-saved">0</span></button>
+          <button type="button" class="tab" data-tab="custom">Custom <span class="tab-count" id="count-custom">0</span></button>
+          <button type="button" class="tab" data-tab="builtin">Built-in <span class="tab-count" id="count-builtin">0</span></button>
+        </div>
+        <div class="dict-actions">
+          <button type="button" class="mini-btn" id="btn-toggle-add" title="Add custom term">+ Add</button>
+          <button type="button" class="mini-btn" id="btn-export" title="Export dictionary JSON">Export</button>
+        </div>
+      </div>
+
+      <!-- Add Custom Term Form -->
+      <form class="add-form hidden" id="add-form">
+        <input type="text" id="add-term" placeholder="Heavy term (e.g. Epistemology)" required />
+        <input type="text" id="add-category" placeholder="Category (e.g. Philosophy)" />
+        <textarea id="add-meaning" rows="2" placeholder="Simple everyday meaning…" required></textarea>
+        <input type="text" id="add-example" placeholder="Optional example sentence" />
+        <div class="add-form-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel-add">Cancel</button>
+          <button type="submit" class="btn-primary">Save Term</button>
+        </div>
+      </form>
+
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search saved, custom, or built-in terms…" />
+      </div>
+
+      <div class="term-list" id="term-list">
+        <div class="empty-msg">Loading dictionary…</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-msg">No captions? Click <strong>🎙 Voice</strong> to listen live.</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
