@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "PodHelp — Live Podcast Terminology Translator",
   "version": "3.1.0",
-  "description": "Elite AI-style terminology companion for YouTube and podcasts. Detects heavy jargon via live captions or built-in voice listening (even without captions!), translates into simple English, and saves every term to your personal dictionary.",
+  "description": "Live terminology translator for YouTube & podcasts. Explains heavy jargon via CC or Mic in simple English & saves terms.",
   "permissions": [
     "storage",
     "activeTab",
