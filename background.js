@@ -424,9 +424,24 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           await chrome.storage.local.set({ enabled: true });
           await updateBadge(true);
           const res = await sendToTabWithAutoInject(tabId, { type: "PODHELP_TOGGLE_VOICE" });
-          sendResponse({ ok: Boolean(res), listening: res ? res.listening : false });
+          sendResponse({ ok: Boolean(res), listening: res ? Boolean(res.listening) : false });
         } else {
-          sendResponse({ ok: false });
+          sendResponse({ ok: false, listening: false });
+        }
+        break;
+      }
+
+      case "GET_VOICE_STATUS": {
+        const tabId = message.tabId;
+        if (tabId) {
+          try {
+            const res = await chrome.tabs.sendMessage(tabId, { type: "PODHELP_GET_VOICE_STATUS" });
+            sendResponse({ ok: Boolean(res), listening: res ? Boolean(res.listening) : false });
+          } catch (_) {
+            sendResponse({ ok: false, listening: false });
+          }
+        } else {
+          sendResponse({ ok: false, listening: false });
         }
         break;
       }

@@ -31,15 +31,39 @@ function escapeHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function updateStatusUI(enabled) {
+let isMicListening = false;
+
+function updateStatusUI(enabled, listening = isMicListening) {
+  isMicListening = Boolean(listening);
   toggleEnabled.checked = Boolean(enabled);
-  if (enabled) {
+  if (isMicListening) {
+    statusDot.classList.add("is-on", "is-voice");
+    statusText.textContent = "Mic + CC active";
+    btnVoice.classList.add("is-listening");
+    btnVoice.textContent = "■ Stop Mic";
+  } else if (enabled) {
     statusDot.classList.add("is-on");
+    statusDot.classList.remove("is-voice");
     statusText.textContent = "Active — watching heavy terms";
+    btnVoice.classList.remove("is-listening");
+    btnVoice.textContent = "Start Mic";
   } else {
-    statusDot.classList.remove("is-on");
+    statusDot.classList.remove("is-on", "is-voice");
     statusText.textContent = "Off — toggle on to start";
+    btnVoice.classList.remove("is-listening");
+    btnVoice.textContent = "Start Mic";
   }
+}
+
+async function syncMicStatus() {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (!tab || !tab.id) return;
+    const res = await chrome.runtime.sendMessage({ type: "GET_VOICE_STATUS", tabId: tab.id });
+    if (res && res.ok) {
+      updateStatusUI(toggleEnabled.checked, Boolean(res.listening));
+    }
+  } catch (_) {}
 }
 
 function updateDifficultyUI(diff) {
@@ -67,6 +91,7 @@ async function loadData() {
   countBuiltinEl.textContent = String(builtInTerms.length);
 
   renderList();
+  syncMicStatus();
 }
 
 function getCurrentEntries() {
@@ -94,7 +119,7 @@ function renderList() {
     if (q) {
       termList.innerHTML = `<div class="empty-msg">No terms matched "<strong>${escapeHtml(q)}</strong>".</div>`;
     } else if (activeTab === "saved") {
-      termList.innerHTML = `<div class="empty-msg">No saved heavy terms yet.<br/>Turn PodHelp <strong>ON</strong> while watching — or click <strong>🎙 Voice</strong> when there are no captions!</div>`;
+      termList.innerHTML = `<div class="empty-msg">No saved heavy terms yet.<br/>Turn PodHelp <strong>ON</strong> while watching — or click <strong>Start Mic</strong> to listen live!</div>`;
     } else if (activeTab === "custom") {
       termList.innerHTML = `<div class="empty-msg">No custom terms yet.<br/>Click <strong>+ Add</strong> above to add your own jargon.</div>`;
     } else {
@@ -145,15 +170,15 @@ async function notifyActiveTabRefresh() {
 function flashFooter(text) {
   footerMsg.textContent = text;
   setTimeout(() => {
-    footerMsg.innerHTML = "No captions? Click <strong>🎙 Voice</strong> to listen live.";
+    footerMsg.textContent = "CC & Mic work seamlessly together.";
   }, 2800);
 }
 
 toggleEnabled.addEventListener("change", async () => {
   const enabled = toggleEnabled.checked;
-  updateStatusUI(enabled);
+  updateStatusUI(enabled, enabled ? isMicListening : false);
   await chrome.runtime.sendMessage({ type: "SET_ENABLED", enabled });
-  flashFooter(enabled ? "PodHelp v3.0 is ON — side popup active!" : "PodHelp turned off.");
+  flashFooter(enabled ? "PodHelp v3.1 is ON — side card active!" : "PodHelp turned off.");
 });
 
 toggleAuto.addEventListener("change", async () => {
@@ -178,13 +203,13 @@ btnVoice.addEventListener("click", async () => {
   try {
     const res = await chrome.runtime.sendMessage({ type: "TOGGLE_VOICE_ON_TAB", tabId: tab.id });
     if (res && res.ok) {
-      updateStatusUI(true);
-      flashFooter(res.listening ? "Live Voice listening started!" : "Voice listening stopped.");
+      updateStatusUI(true, Boolean(res.listening));
+      flashFooter(res.listening ? "Live Mic + CC listening started!" : "Mic listening paused.");
     } else {
-      flashFooter("Open a normal webpage to start Voice mode.");
+      flashFooter("Open a normal webpage to start Mic mode.");
     }
   } catch (_) {
-    flashFooter("Open a normal webpage to start Voice mode.");
+    flashFooter("Open a normal webpage to start Mic mode.");
   }
 });
 

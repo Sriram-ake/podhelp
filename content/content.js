@@ -125,13 +125,21 @@
   let shadowRoot = null;
   let panelEl = null;
   let pillEl = null;
+  let fsCardEl = null;
+  let fsHideTimer = null;
   let isMinimized = false;
+  let isFullscreen = false;
+  let wasMinimizedBeforeFs = false;
+  let dragListenersBound = false;
+  let savedPanelPos = { right: 20, top: 76 };
 
   let currentEntry = null;
+  let lastRenderedTermKey = "";
   let recentEntries = [];
   let detectedKeysSet = new Set();
   let liveCaptionLine = "";
   let liveSource = "captions"; // "captions" | "voice"
+  let captionsLiveAt = 0;
   let seenCooldown = new Map();
   let lastScannedCaption = "";
   let lookupQueue = [];
@@ -139,10 +147,16 @@
 
   let captionObserver = null;
   let scanInterval = null;
+  let mutationTimer = null;
+  let toastTimer = null;
+  let activeToast = "";
 
   // Live Voice / Speech-to-Text engine (works WITHOUT captions!)
   let recognition = null;
   let isVoiceListening = false;
+  let voiceRestartTimer = null;
+  let voiceBufferWords = [];
+  let voiceConsecutiveErrors = 0;
 
   function escapeHtml(str) {
     return String(str || "")
@@ -167,9 +181,10 @@
     const btn = document.querySelector(".ytp-subtitles-button");
     if (btn && btn.getAttribute("aria-pressed") === "false") {
       btn.click();
-      renderPanel("Turned on YouTube CC captions!");
+      showToast("Turned on YouTube CC captions");
+      setTimeout(() => renderPanel(), 350);
     } else {
-      renderPanel("No CC button found — try Voice mode!");
+      showToast("No CC button found — try Mic mode");
     }
   }
 
@@ -278,15 +293,34 @@
     recentEntries = [entry, ...recentEntries.filter((e) => e.term.toLowerCase().trim() !== key)].slice(0, 14);
   }
 
+  function showToast(text, durationMs = 3200) {
+    activeToast = text || "";
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    updateToastSlot();
+    if (activeToast && durationMs > 0) {
+      toastTimer = setTimeout(() => {
+        activeToast = "";
+        updateToastSlot();
+      }, durationMs);
+    }
+  }
+
   function showEntry(entry, toastText = "") {
     if (!entry) return;
     currentEntry = entry;
     pushRecent(entry);
     ensureOverlay();
-    renderPanel(toastText);
+    if (toastText) showToast(toastText);
+    renderPanel();
     if (pillEl) {
       const countEl = pillEl.querySelector(".ph-pill-count");
       if (countEl) countEl.textContent = String(recentEntries.length);
+    }
+    if (enabled && (isFullscreen || isMinimized)) {
+      showCompactTermCard(entry);
     }
   }
 
@@ -309,7 +343,8 @@
       recentEntries = recentEntries.map((item) =>
         item.term.toLowerCase().trim() === key ? { ...item, saved: true } : item
       );
-      renderPanel("Saved to your dictionary!");
+      showToast("Saved to your dictionary");
+      renderPanel();
     }
   }
 
@@ -339,7 +374,7 @@
   async function handleManualLookup(rawQuery) {
     const query = (rawQuery || "").trim();
     if (!query) return;
-    renderPanel(`Translating "${query}"…`);
+    showToast(`Translating "${query}"…`, 0);
     const resp = await chrome.runtime.sendMessage({
       type: "LOOKUP_TERM",
       term: query,
@@ -352,9 +387,9 @@
       const enriched = { ...resp.entry, tier: tier === "basic" ? "heavy" : tier };
       dictionaryMap[key] = enriched;
       rebuildIndexes();
-      showEntry(enriched, enriched.source === "api" || enriched.source === "wiktionary" || enriched.source === "wiki" ? "Translated & saved!" : "");
+      showEntry(enriched, enriched.source === "api" || enriched.source === "wiktionary" || enriched.source === "wiki" ? "Translated & saved" : "");
     } else {
-      renderPanel(`No simple translation found for "${query}"`);
+      showToast(`No simple translation found for "${query}"`);
     }
   }
 
@@ -395,10 +430,17 @@
     const cleanText = rawText.replace(/\s+/g, " ").trim();
     if (cleanText.length < 3) return;
 
+    if (source === "captions") {
+      captionsLiveAt = Date.now();
+    }
+
     const changed = cleanText !== lastScannedCaption;
     liveCaptionLine = cleanText;
     liveSource = source;
-    if (!changed) return;
+    if (!changed) {
+      updateLiveTickerOnly();
+      return;
+    }
     lastScannedCaption = cleanText;
 
     const lower = cleanText.toLowerCase();
@@ -456,63 +498,128 @@
     } catch (_) {}
   }
 
-  // Built-in Live Voice Listening (Web Speech API) — works WITHOUT captions!
-  function toggleVoiceListening() {
+  function copyText(text) {
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Copied definition to clipboard");
+      }).catch(() => {});
+    }
+  }
+
+  // Built-in Live Voice Listening (Web Speech API) — works alongside OR without captions!
+  function stopVoiceListening(toastText = "") {
+    isVoiceListening = false;
+    voiceBufferWords = [];
+    voiceConsecutiveErrors = 0;
+    if (voiceRestartTimer) {
+      clearTimeout(voiceRestartTimer);
+      voiceRestartTimer = null;
+    }
+    if (recognition) {
+      const rec = recognition;
+      recognition = null;
+      try { rec.onend = null; rec.stop(); } catch (_) {}
+    }
+    if (toastText) showToast(toastText);
+    renderPanel();
+  }
+
+  function scheduleVoiceRestart() {
+    if (!isVoiceListening || !enabled) return;
+    if (voiceRestartTimer) clearTimeout(voiceRestartTimer);
+    voiceRestartTimer = setTimeout(() => {
+      voiceRestartTimer = null;
+      if (!isVoiceListening || !enabled) return;
+      startVoiceRecognitionInstance();
+    }, 250);
+  }
+
+  function startVoiceRecognitionInstance() {
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRec) {
-      renderPanel("Live Voice isn't supported in this browser.");
-      return false;
-    }
-
-    if (isVoiceListening && recognition) {
-      isVoiceListening = false;
-      try { recognition.stop(); } catch (_) {}
-      recognition = null;
-      renderPanel("Voice listening paused.");
+      stopVoiceListening("Live Mic isn't supported in this browser");
       return false;
     }
 
     try {
-      recognition = new SpeechRec();
-      recognition.continuous = true;
-      recognition.interimResults = true;
-      recognition.lang = "en-US";
+      const rec = new SpeechRec();
+      recognition = rec;
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.lang = "en-US";
 
-      recognition.onstart = () => {
+      rec.onstart = () => {
+        voiceConsecutiveErrors = 0;
         isVoiceListening = true;
         liveSource = "voice";
-        renderPanel("Listening live via Mic (no captions needed)!");
+        renderPanel();
       };
 
-      recognition.onresult = (event) => {
-        let transcript = "";
+      rec.onresult = (event) => {
+        let interim = "";
+        let finalized = "";
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          transcript += event.results[i][0].transcript + " ";
+          const piece = event.results[i][0].transcript || "";
+          if (event.results[i].isFinal) finalized += piece + " ";
+          else interim += piece + " ";
         }
-        transcript = transcript.trim();
-        if (transcript) scanCaptionText(transcript, "voice");
+        if (finalized.trim()) {
+          voiceBufferWords = [...voiceBufferWords, ...finalized.trim().split(/\s+/)].slice(-18);
+        }
+        const combined = [...voiceBufferWords.slice(-10), interim.trim()].filter(Boolean).join(" ").trim();
+        const displayLine = combined.split(/\s+/).slice(-18).join(" ");
+        if (displayLine) scanCaptionText(displayLine, "voice");
       };
 
-      recognition.onerror = (event) => {
-        if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-          isVoiceListening = false;
-          renderPanel("Mic permission blocked — allow mic for Voice mode.");
+      rec.onerror = (event) => {
+        const err = event && event.error;
+        if (err === "not-allowed" || err === "service-not-allowed") {
+          stopVoiceListening("Mic permission blocked — allow microphone access");
+          return;
+        }
+        if (err === "audio-capture") {
+          stopVoiceListening("No microphone detected on this device");
+          return;
+        }
+        if (err === "no-speech" || err === "aborted") {
+          return;
+        }
+        voiceConsecutiveErrors += 1;
+        if (voiceConsecutiveErrors >= 4) {
+          stopVoiceListening("Mic paused after connection errors");
         }
       };
 
-      recognition.onend = () => {
+      rec.onend = () => {
+        if (recognition === rec) recognition = null;
         if (isVoiceListening && enabled) {
-          try { recognition.start(); } catch (_) {}
+          scheduleVoiceRestart();
         }
       };
 
-      recognition.start();
+      rec.start();
       return true;
     } catch (_) {
-      isVoiceListening = false;
-      renderPanel("Could not start Voice mode.");
+      stopVoiceListening("Could not start Mic mode");
       return false;
     }
+  }
+
+  function toggleVoiceListening() {
+    if (isVoiceListening || recognition) {
+      stopVoiceListening("Mic listening paused");
+      return false;
+    }
+    isVoiceListening = true;
+    voiceBufferWords = [];
+    voiceConsecutiveErrors = 0;
+    const started = startVoiceRecognitionInstance();
+    if (started) {
+      showToast("Listening live via Mic");
+    }
+    renderPanel();
+    return started;
   }
 
   function formatLiveLineHtml(line) {
@@ -535,9 +642,22 @@
 
   function updateLiveTickerOnly() {
     if (!panelEl) return;
+    const labelEl = panelEl.querySelector(".ph-live-source-label");
+    const hasFreshCaptions = Date.now() - captionsLiveAt < 5000;
+    if (labelEl) {
+      labelEl.textContent = isVoiceListening && hasFreshCaptions
+        ? "CC + Mic live"
+        : isVoiceListening
+          ? "Live microphone"
+          : "Hearing now";
+    }
     const textEl = panelEl.querySelector(".ph-live-text");
     if (textEl) {
-      textEl.innerHTML = formatLiveLineHtml(liveCaptionLine) || "Waiting for captions or voice…";
+      textEl.innerHTML =
+        formatLiveLineHtml(liveCaptionLine) ||
+        (isVoiceListening
+          ? "Listening to spoken audio… heavy terms will appear automatically."
+          : "Enable CC or tap Mic above to translate without captions.");
       textEl.querySelectorAll(".ph-live-word").forEach((el) => {
         el.addEventListener("click", () => {
           const word = el.getAttribute("data-lookup");
@@ -547,9 +667,24 @@
     }
     const badgeEl = panelEl.querySelector(".ph-live-badge");
     if (badgeEl) {
-      badgeEl.className = `ph-live-badge ${isVoiceListening ? "is-voice" : ""}`;
-      badgeEl.textContent = isVoiceListening ? "● Mic live" : liveCaptionLine ? "● Captions live" : "Standby";
+      if (isVoiceListening) {
+        badgeEl.className = "ph-live-badge is-voice";
+        badgeEl.textContent = hasFreshCaptions ? "● CC + Mic" : "● Mic live";
+      } else if (hasFreshCaptions || liveCaptionLine) {
+        badgeEl.className = "ph-live-badge";
+        badgeEl.textContent = "● CC live";
+      } else {
+        badgeEl.className = "ph-live-badge is-standby";
+        badgeEl.textContent = "Standby";
+      }
     }
+  }
+
+  function updateToastSlot() {
+    if (!panelEl) return;
+    const slot = panelEl.querySelector(".ph-toast-slot");
+    if (!slot) return;
+    slot.innerHTML = activeToast ? `<div class="ph-toast">${escapeHtml(activeToast)}</div>` : "";
   }
 
   function readVisibleCaptions() {
@@ -592,14 +727,27 @@
   function startWatchingCaptions() {
     if (captionObserver) return;
     const check = () => {
-      if (!enabled || isVoiceListening) return;
+      if (!enabled) return;
       const text = readVisibleCaptions();
+      // Always allow live CC captions even if Mic is active (seamless dual-mode!)
       if (text) scanCaptionText(text, "captions");
     };
-    captionObserver = new MutationObserver(check);
+    const throttledCheck = () => {
+      if (mutationTimer) return;
+      mutationTimer = setTimeout(() => {
+        mutationTimer = null;
+        check();
+      }, 160);
+    };
+    captionObserver = new MutationObserver(throttledCheck);
     captionObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
-    scanInterval = setInterval(check, 900);
+    scanInterval = setInterval(check, 600);
+    check();
     document.addEventListener("mouseup", handleTextSelection, true);
+    document.addEventListener("keydown", handleKeyDown, true);
+    document.addEventListener("fullscreenchange", handleFullscreenChange, true);
+    document.addEventListener("webkitfullscreenchange", handleFullscreenChange, true);
+    handleFullscreenChange();
   }
 
   function stopWatchingCaptions() {
@@ -611,12 +759,124 @@
       clearInterval(scanInterval);
       scanInterval = null;
     }
-    if (isVoiceListening && recognition) {
-      isVoiceListening = false;
-      try { recognition.stop(); } catch (_) {}
-      recognition = null;
+    if (mutationTimer) {
+      clearTimeout(mutationTimer);
+      mutationTimer = null;
     }
+    hideCompactTermCard();
+    stopVoiceListening();
     document.removeEventListener("mouseup", handleTextSelection, true);
+    document.removeEventListener("keydown", handleKeyDown, true);
+    document.removeEventListener("fullscreenchange", handleFullscreenChange, true);
+    document.removeEventListener("webkitfullscreenchange", handleFullscreenChange, true);
+  }
+
+  function getFullscreenEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function mountOverlayIntoCorrectRoot() {
+    if (!shadowHost) return;
+    const fsEl = getFullscreenEl();
+    const targetParent = fsEl || document.body;
+    if (shadowHost.parentNode !== targetParent) {
+      targetParent.appendChild(shadowHost);
+    }
+  }
+
+  function handleFullscreenChange() {
+    const nowFs = Boolean(getFullscreenEl());
+    if (nowFs === isFullscreen) {
+      mountOverlayIntoCorrectRoot();
+      return;
+    }
+    isFullscreen = nowFs;
+    mountOverlayIntoCorrectRoot();
+    if (nowFs) {
+      wasMinimizedBeforeFs = isMinimized;
+      isMinimized = true;
+      updateVisibility();
+      if (pillEl) pillEl.classList.add("is-compact");
+    } else {
+      hideCompactTermCard();
+      if (pillEl) pillEl.classList.remove("is-compact");
+      isMinimized = wasMinimizedBeforeFs;
+      updateVisibility();
+    }
+  }
+
+  function hideCompactTermCard() {
+    if (fsHideTimer) {
+      clearTimeout(fsHideTimer);
+      fsHideTimer = null;
+    }
+    if (fsCardEl) {
+      fsCardEl.classList.add("ph-hidden");
+    }
+  }
+
+  function scheduleCompactCardHide(delayMs = 7000) {
+    if (fsHideTimer) clearTimeout(fsHideTimer);
+    fsHideTimer = setTimeout(() => {
+      fsHideTimer = null;
+      if (fsCardEl) fsCardEl.classList.add("ph-hidden");
+    }, delayMs);
+  }
+
+  function showCompactTermCard(entry) {
+    if (!entry || !fsCardEl) return;
+    const tier = entry.tier || "heavy";
+    const tierBadge = tier === "acronym" ? "ACRONYM" : tier === "expert" ? "EXPERT" : "HEAVY";
+    fsCardEl.innerHTML = `
+      <div class="ph-fs-head">
+        <div class="ph-meta-left">
+          <span class="ph-badge">${escapeHtml(entry.category || "Term")}</span>
+          <span class="ph-tier ${tier === "heavy" ? "is-heavy" : ""}">${tierBadge}</span>
+        </div>
+        <button type="button" class="ph-icon-btn" data-fs="close" title="Hide">×</button>
+      </div>
+      <div class="ph-fs-term">${escapeHtml(entry.term)}</div>
+      <div class="ph-fs-meaning">${escapeHtml(entry.meaning)}</div>
+      <div class="ph-fs-actions">
+        <button type="button" class="ph-save-btn ${entry.saved ? "is-saved" : ""}" data-fs="save">${entry.saved ? "✓ Saved" : "+ Save"}</button>
+        <button type="button" class="ph-action-btn" data-fs="expand" title="Open full panel">Open</button>
+      </div>
+      <div class="ph-fs-progress"></div>
+    `;
+
+    // Restart progress bar animation cleanly
+    const bar = fsCardEl.querySelector(".ph-fs-progress");
+    if (bar) {
+      bar.style.animation = "none";
+      void bar.offsetWidth;
+      bar.style.animation = "";
+    }
+
+    fsCardEl.querySelector("[data-fs='close']")?.addEventListener("click", hideCompactTermCard);
+    fsCardEl.querySelector("[data-fs='save']")?.addEventListener("click", () => {
+      saveEntryToDictionary(entry);
+      const btn = fsCardEl.querySelector("[data-fs='save']");
+      if (btn) {
+        btn.textContent = "✓ Saved";
+        btn.classList.add("is-saved");
+      }
+    });
+    fsCardEl.querySelector("[data-fs='expand']")?.addEventListener("click", () => {
+      hideCompactTermCard();
+      isMinimized = false;
+      updateVisibility();
+    });
+
+    fsCardEl.classList.remove("ph-hidden");
+    scheduleCompactCardHide(7000);
+  }
+
+  function handleKeyDown(e) {
+    if (!enabled || isMinimized) return;
+    if (e.key === "Escape" && shadowHost && e.composedPath().includes(shadowHost)) {
+      isMinimized = true;
+      updateVisibility();
+    }
   }
 
   function handleTextSelection() {
@@ -629,12 +889,27 @@
     if (text.split(/\s+/).length <= 3) handleManualLookup(text);
   }
 
-  function makeDraggable(header, panel) {
+  function applyPanelPosition() {
+    const right = Math.max(8, Math.min(window.innerWidth - 180, savedPanelPos.right ?? 20));
+    const top = Math.max(8, Math.min(window.innerHeight - 80, savedPanelPos.top ?? 76));
+    if (panelEl) {
+      panelEl.style.right = `${right}px`;
+      panelEl.style.top = `${top}px`;
+    }
+    if (pillEl) {
+      pillEl.style.right = `${right}px`;
+      pillEl.style.top = `${top}px`;
+    }
+  }
+
+  function bindDraggable(header, panel) {
+    if (dragListenersBound || !header || !panel) return;
+    dragListenersBound = true;
     let dragging = false;
     let startX = 0;
     let startY = 0;
-    let origRight = 20;
-    let origTop = 76;
+    let origRight = savedPanelPos.right;
+    let origTop = savedPanelPos.top;
 
     header.addEventListener("mousedown", (e) => {
       if (e.target.closest("button")) return;
@@ -651,21 +926,99 @@
       if (!dragging) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-      const nextRight = Math.max(8, Math.min(window.innerWidth - 180, origRight - dx));
-      const nextTop = Math.max(8, Math.min(window.innerHeight - 80, origTop + dy));
-      panel.style.right = `${nextRight}px`;
-      panel.style.top = `${nextTop}px`;
-      if (pillEl) {
-        pillEl.style.right = `${nextRight}px`;
-        pillEl.style.top = `${nextTop}px`;
+      savedPanelPos = {
+        right: Math.max(8, Math.min(window.innerWidth - 180, origRight - dx)),
+        top: Math.max(8, Math.min(window.innerHeight - 80, origTop + dy))
+      };
+      applyPanelPosition();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!dragging) return;
+      dragging = false;
+      chrome.storage.local.set({ panelPos: savedPanelPos }).catch(() => {});
+    });
+  }
+
+  function buildPanelShell() {
+    panelEl.innerHTML = `
+      <div class="ph-header">
+        <div class="ph-brand">
+          <span class="ph-wave"><span></span><span></span><span></span></span>
+          <span class="ph-title">PodHelp</span>
+          <span class="ph-ver">v3.1</span>
+          <span class="ph-live-dot" title="Active"></span>
+        </div>
+        <div class="ph-controls">
+          <button type="button" class="ph-icon-btn" data-action="minimize" title="Minimize (Esc)">–</button>
+          <button type="button" class="ph-icon-btn" data-action="close" title="Turn off PodHelp">×</button>
+        </div>
+      </div>
+
+      <div class="ph-mode-bar">
+        <button type="button" class="ph-mode-btn" data-action="cc-mode"></button>
+        <button type="button" class="ph-mode-btn" data-action="voice-mode"></button>
+        <button type="button" class="ph-diff-btn" data-action="difficulty" title="Change heavy word threshold"></button>
+      </div>
+
+      <div class="ph-search-wrap">
+        <form class="ph-search-form">
+          <input type="text" class="ph-search-input" placeholder="Explain any heavy word or acronym…" />
+          <button type="submit" class="ph-search-btn">Explain</button>
+        </form>
+      </div>
+
+      <div class="ph-body">
+        <div class="ph-live-box">
+          <div class="ph-live-head">
+            <span class="ph-live-source-label">Hearing now</span>
+            <span class="ph-live-badge is-standby">Standby</span>
+          </div>
+          <div class="ph-live-text">Enable CC or tap Mic above to translate without captions.</div>
+        </div>
+        <div class="ph-toast-slot"></div>
+        <div class="ph-card-slot"></div>
+        <div class="ph-recent-slot"></div>
+        <div class="ph-status"></div>
+      </div>
+    `;
+
+    bindDraggable(panelEl.querySelector(".ph-header"), panelEl);
+
+    panelEl.querySelector("[data-action='minimize']")?.addEventListener("click", () => {
+      isMinimized = true;
+      updateVisibility();
+    });
+
+    panelEl.querySelector("[data-action='close']")?.addEventListener("click", () => {
+      chrome.runtime.sendMessage({ type: "SET_ENABLED", enabled: false }).catch(() => {});
+      setEnabled(false);
+    });
+
+    panelEl.querySelector("[data-action='cc-mode']")?.addEventListener("click", () => {
+      if (isYouTubeCaptionsOff()) {
+        enableYouTubeCaptions();
+      } else {
+        showToast("Watching captions live");
+        renderPanel();
       }
     });
 
-    window.addEventListener("mouseup", () => { dragging = false; });
+    panelEl.querySelector("[data-action='voice-mode']")?.addEventListener("click", toggleVoiceListening);
+    panelEl.querySelector("[data-action='difficulty']")?.addEventListener("click", cycleDifficulty);
+
+    panelEl.querySelector(".ph-search-form")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = panelEl.querySelector(".ph-search-input");
+      if (input && input.value.trim()) handleManualLookup(input.value.trim());
+    });
   }
 
   function ensureOverlay() {
-    if (shadowHost && document.body.contains(shadowHost)) return;
+    if (shadowHost && shadowHost.isConnected) {
+      mountOverlayIntoCorrectRoot();
+      return;
+    }
     shadowHost = document.createElement("div");
     shadowHost.id = "podhelp-root";
     shadowRoot = shadowHost.attachShadow({ mode: "open" });
@@ -678,6 +1031,7 @@
     panelEl = document.createElement("div");
     panelEl.className = "ph-panel ph-hidden";
     shadowRoot.appendChild(panelEl);
+    buildPanelShell();
 
     pillEl = document.createElement("button");
     pillEl.type = "button";
@@ -688,12 +1042,29 @@
       <span class="ph-pill-count">${recentEntries.length}</span>
     `;
     pillEl.addEventListener("click", () => {
+      hideCompactTermCard();
       isMinimized = false;
       updateVisibility();
     });
     shadowRoot.appendChild(pillEl);
 
-    document.body.appendChild(shadowHost);
+    fsCardEl = document.createElement("div");
+    fsCardEl.className = "ph-fs-card ph-hidden";
+    fsCardEl.addEventListener("mouseenter", () => {
+      if (fsHideTimer) {
+        clearTimeout(fsHideTimer);
+        fsHideTimer = null;
+      }
+    });
+    fsCardEl.addEventListener("mouseleave", () => {
+      if (!fsCardEl.classList.contains("ph-hidden")) {
+        scheduleCompactCardHide(3000);
+      }
+    });
+    shadowRoot.appendChild(fsCardEl);
+
+    applyPanelPosition();
+    mountOverlayIntoCorrectRoot();
     renderPanel();
   }
 
@@ -702,12 +1073,14 @@
     if (!enabled) {
       panelEl.classList.add("ph-hidden");
       pillEl.classList.add("ph-hidden");
+      hideCompactTermCard();
       return;
     }
     if (isMinimized) {
       panelEl.classList.add("ph-hidden");
       pillEl.classList.remove("ph-hidden");
     } else {
+      hideCompactTermCard();
       panelEl.classList.remove("ph-hidden");
       pillEl.classList.add("ph-hidden");
     }
@@ -727,187 +1100,154 @@
     difficulty = next;
     chrome.runtime.sendMessage({ type: "SET_DIFFICULTY", difficulty: next }).catch(() => {});
     const label = next === "elite" ? "Elite (ultra-heavy only)" : next === "all" ? "Broad jargon" : "Heavy terms only";
-    renderPanel(`Filter: ${label}`);
+    showToast(`Filter: ${label}`);
+    renderPanel();
   }
 
   function renderPanel(toastText = "") {
     if (!panelEl) return;
+    if (toastText) showToast(toastText);
 
-    const searchInputVal = panelEl.querySelector(".ph-search-input")?.value || "";
-    const diffLabel = difficulty === "elite" ? "Elite" : difficulty === "all" ? "All" : "Heavy";
+    const diffLabel = difficulty === "elite" ? "Elite" : difficulty === "all" ? "Broad" : "Heavy";
+    const ccOff = isYouTubeCaptionsOff();
+    const hasFreshCaptions = Date.now() - captionsLiveAt < 5000;
 
-    const ccActive = !isVoiceListening && !isYouTubeCaptionsOff();
-    const ccLabel = isYouTubeCaptionsOff() ? "Turn on CC" : "CC Mode";
+    // Header wave & live dot
+    const waveEl = panelEl.querySelector(".ph-header .ph-wave");
+    const liveDotEl = panelEl.querySelector(".ph-header .ph-live-dot");
+    if (waveEl) waveEl.className = `ph-wave ${isVoiceListening ? "is-voice" : ""}`;
+    if (liveDotEl) {
+      liveDotEl.className = `ph-live-dot ${isVoiceListening ? "is-voice" : ""}`;
+      liveDotEl.title = isVoiceListening ? "Mic listening" : "Active";
+    }
+    const pillWaveEl = pillEl?.querySelector(".ph-wave");
+    if (pillWaveEl) pillWaveEl.className = `ph-wave ${isVoiceListening ? "is-voice" : ""}`;
 
-    const liveBoxHtml = `
-      <div class="ph-live-box">
-        <div class="ph-live-head">
-          <span>${isVoiceListening ? "Live microphone" : "Hearing now"}</span>
-          <span class="ph-live-badge ${isVoiceListening ? "is-voice" : ""}">${isVoiceListening ? "● Mic live" : liveCaptionLine ? "● Captions live" : "Standby"}</span>
-        </div>
-        <div class="ph-live-text">${liveCaptionLine ? formatLiveLineHtml(liveCaptionLine) : isVoiceListening ? "Listening to spoken audio… heavy words will pop up automatically." : "Enable CC or click Voice above to translate without captions."}</div>
-      </div>
-    `;
+    // Mode bar buttons
+    const ccBtn = panelEl.querySelector("[data-action='cc-mode']");
+    if (ccBtn) {
+      ccBtn.className = `ph-mode-btn ${ccOff ? "is-cc-off" : hasFreshCaptions || !isVoiceListening ? "is-active" : ""}`;
+      ccBtn.textContent = ccOff ? "Enable CC" : "CC Live";
+    }
+    const voiceBtn = panelEl.querySelector("[data-action='voice-mode']");
+    if (voiceBtn) {
+      voiceBtn.className = `ph-mode-btn ${isVoiceListening ? "is-recording" : ""}`;
+      voiceBtn.textContent = isVoiceListening ? "■ Stop Mic" : "Start Mic";
+    }
+    const diffBtn = panelEl.querySelector("[data-action='difficulty']");
+    if (diffBtn) diffBtn.textContent = diffLabel;
 
-    const tier = currentEntry && currentEntry.tier ? currentEntry.tier : "heavy";
-    const tierBadge = tier === "acronym" ? "ACRONYM" : tier === "expert" ? "EXPERT" : "HEAVY";
+    // Live ticker & toast
+    updateLiveTickerOnly();
+    updateToastSlot();
 
-    const cardHtml = currentEntry
-      ? `
-        <div class="ph-card">
-          <div class="ph-card-meta">
-            <div class="ph-meta-left">
-              <span class="ph-badge">${escapeHtml(currentEntry.category || "Term")}</span>
-              <span class="ph-tier ${tier === "heavy" ? "is-heavy" : ""}">${tierBadge}</span>
+    // Term card slot (animate only when the term actually changes!)
+    const cardSlot = panelEl.querySelector(".ph-card-slot");
+    if (cardSlot) {
+      const nextTermKey = currentEntry ? currentEntry.term.toLowerCase().trim() : "";
+      const isNewTerm = Boolean(nextTermKey && nextTermKey !== lastRenderedTermKey);
+      lastRenderedTermKey = nextTermKey;
+
+      if (currentEntry) {
+        const tier = currentEntry.tier || "heavy";
+        const tierBadge = tier === "acronym" ? "ACRONYM" : tier === "expert" ? "EXPERT" : "HEAVY";
+        cardSlot.innerHTML = `
+          <div class="ph-card ${isNewTerm ? "is-entering" : ""}">
+            <div class="ph-card-meta">
+              <div class="ph-meta-left">
+                <span class="ph-badge">${escapeHtml(currentEntry.category || "Term")}</span>
+                <span class="ph-tier ${tier === "heavy" ? "is-heavy" : ""}">${tierBadge}</span>
+              </div>
+              <span class="ph-source-tag">${sourceLabel(currentEntry.source)}</span>
             </div>
-            <span class="ph-source-tag">${sourceLabel(currentEntry.source)}</span>
+            <div class="ph-term-row">
+              <div class="ph-term">${escapeHtml(currentEntry.term)}</div>
+              ${currentEntry.phonetic ? `<span class="ph-phonetic">${escapeHtml(currentEntry.phonetic)}</span>` : ""}
+            </div>
+            <div class="ph-meaning-box">
+              <div class="ph-simple-label">In simple words</div>
+              <div class="ph-meaning">${escapeHtml(currentEntry.meaning)}</div>
+            </div>
+            ${currentEntry.example ? `<div class="ph-example">"${escapeHtml(currentEntry.example)}"</div>` : ""}
+            ${currentEntry.contextSentence ? `<div class="ph-context"><strong>Heard:</strong> "${escapeHtml(currentEntry.contextSentence)}"</div>` : ""}
+            <div class="ph-card-actions">
+              <button type="button" class="ph-save-btn ${currentEntry.saved ? "is-saved" : ""}" data-action="save">
+                ${currentEntry.saved ? "✓ Saved" : "+ Save"}
+              </button>
+              <button type="button" class="ph-action-btn" data-action="copy" title="Copy simple meaning">Copy</button>
+              <button type="button" class="ph-action-btn" data-action="speak" title="Pronounce word">Listen</button>
+              <button type="button" class="ph-action-btn" data-action="dismiss" title="Clear card">×</button>
+            </div>
           </div>
-          <div class="ph-term-row">
-            <div class="ph-term">${escapeHtml(currentEntry.term)}</div>
-            ${currentEntry.phonetic ? `<span class="ph-phonetic">${escapeHtml(currentEntry.phonetic)}</span>` : ""}
-          </div>
-          <div class="ph-meaning-box">
-            <div class="ph-simple-label">In simple words</div>
-            <div class="ph-meaning">${escapeHtml(currentEntry.meaning)}</div>
-          </div>
-          ${currentEntry.example ? `<div class="ph-example">"${escapeHtml(currentEntry.example)}"</div>` : ""}
-          ${currentEntry.contextSentence ? `<div class="ph-context"><strong>Heard:</strong> "${escapeHtml(currentEntry.contextSentence)}"</div>` : ""}
-          <div class="ph-card-actions">
-            <button type="button" class="ph-save-btn ${currentEntry.saved ? "is-saved" : ""}" data-action="save">
-              ${currentEntry.saved ? "✓ Saved" : "+ Save"}
-            </button>
-            <button type="button" class="ph-action-btn" data-action="speak" title="Pronounce word">🔊</button>
-            <button type="button" class="ph-action-btn" data-action="dismiss">Clear</button>
-          </div>
-        </div>
-      `
-      : `
-        <div class="ph-empty">
-          <div class="ph-empty-title">No simple fluff — only heavy terms</div>
-          <div class="ph-empty-sub">
-            Works <strong>with CC captions</strong> or <strong>without captions</strong> via <strong>Voice</strong> mode. Highlight or type any tough word anytime.
-          </div>
-        </div>
-      `;
+        `;
 
-    const recentHtml = recentEntries.length
-      ? `
-        <div class="ph-recent-section">
-          <div class="ph-recent-label">Translated in this session (${recentEntries.length})</div>
-          <div class="ph-chips">
-            ${recentEntries
-              .map((item) => {
-                const active = currentEntry && item.term.toLowerCase() === currentEntry.term.toLowerCase();
-                return `<button type="button" class="ph-chip ${active ? "is-active" : ""}" data-term="${escapeHtml(item.term)}">${escapeHtml(item.term)}</button>`;
-              })
-              .join("")}
-          </div>
-        </div>
-      `
-      : "";
-
-    panelEl.innerHTML = `
-      <div class="ph-header">
-        <div class="ph-brand">
-          <span class="ph-wave ${isVoiceListening ? "is-voice" : ""}"><span></span><span></span><span></span></span>
-          <span class="ph-title">PodHelp</span>
-          <span class="ph-ver">v3</span>
-          <span class="ph-live-dot ${isVoiceListening ? "is-voice" : ""}" title="${isVoiceListening ? "Mic listening" : "Active"}"></span>
-        </div>
-        <div class="ph-controls">
-          <button type="button" class="ph-icon-btn" data-action="minimize" title="Minimize">–</button>
-          <button type="button" class="ph-icon-btn" data-action="close" title="Turn off PodHelp">×</button>
-        </div>
-      </div>
-
-      <div class="ph-mode-bar">
-        <button type="button" class="ph-mode-btn ${ccActive ? "is-active" : ""}" data-action="cc-mode">
-          CC · ${ccLabel}
-        </button>
-        <button type="button" class="ph-mode-btn ${isVoiceListening ? "is-recording" : ""}" data-action="voice-mode">
-          ${isVoiceListening ? "⏹ Stop Mic" : "🎙 Voice"}
-        </button>
-        <button type="button" class="ph-diff-btn" data-action="difficulty" title="Change heavy word threshold">
-          ${diffLabel}
-        </button>
-      </div>
-
-      <div class="ph-search-wrap">
-        <form class="ph-search-form">
-          <input type="text" class="ph-search-input" placeholder="Type any heavy word or acronym…" value="${escapeHtml(searchInputVal)}" />
-          <button type="submit" class="ph-search-btn">Explain</button>
-        </form>
-      </div>
-
-      <div class="ph-body">
-        ${liveBoxHtml}
-        ${toastText ? `<div class="ph-toast">${escapeHtml(toastText)}</div>` : ""}
-        ${cardHtml}
-        ${recentHtml}
-        <div class="ph-status">
-          <span>${Object.keys(dictionaryMap).length} terms cached</span>
-          <span>Threshold: ${diffLabel}</span>
-        </div>
-      </div>
-    `;
-
-    makeDraggable(panelEl.querySelector(".ph-header"), panelEl);
-
-    panelEl.querySelector("[data-action='minimize']")?.addEventListener("click", () => {
-      isMinimized = true;
-      updateVisibility();
-    });
-
-    panelEl.querySelector("[data-action='close']")?.addEventListener("click", () => {
-      chrome.runtime.sendMessage({ type: "SET_ENABLED", enabled: false }).catch(() => {});
-      setEnabled(false);
-    });
-
-    panelEl.querySelector("[data-action='cc-mode']")?.addEventListener("click", () => {
-      if (isVoiceListening) toggleVoiceListening();
-      if (isYouTubeCaptionsOff()) enableYouTubeCaptions();
-      else renderPanel("Watching captions live.");
-    });
-
-    panelEl.querySelector("[data-action='voice-mode']")?.addEventListener("click", toggleVoiceListening);
-    panelEl.querySelector("[data-action='difficulty']")?.addEventListener("click", cycleDifficulty);
-
-    panelEl.querySelector(".ph-search-form")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = panelEl.querySelector(".ph-search-input");
-      if (input && input.value.trim()) handleManualLookup(input.value.trim());
-    });
-
-    panelEl.querySelector("[data-action='save']")?.addEventListener("click", () => {
-      if (currentEntry) saveEntryToDictionary(currentEntry);
-    });
-
-    panelEl.querySelector("[data-action='speak']")?.addEventListener("click", () => {
-      if (currentEntry) speakWord(currentEntry.term);
-    });
-
-    panelEl.querySelector("[data-action='dismiss']")?.addEventListener("click", () => {
-      currentEntry = null;
-      renderPanel();
-    });
-
-    panelEl.querySelectorAll(".ph-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        const term = chip.getAttribute("data-term");
-        const found = recentEntries.find((e) => e.term === term);
-        if (found) {
-          currentEntry = found;
+        cardSlot.querySelector("[data-action='save']")?.addEventListener("click", () => {
+          if (currentEntry) saveEntryToDictionary(currentEntry);
+        });
+        cardSlot.querySelector("[data-action='copy']")?.addEventListener("click", () => {
+          if (currentEntry) copyText(`${currentEntry.term}: ${currentEntry.meaning}`);
+        });
+        cardSlot.querySelector("[data-action='speak']")?.addEventListener("click", () => {
+          if (currentEntry) speakWord(currentEntry.term);
+        });
+        cardSlot.querySelector("[data-action='dismiss']")?.addEventListener("click", () => {
+          currentEntry = null;
+          lastRenderedTermKey = "";
           renderPanel();
-        }
-      });
-    });
+        });
+      } else {
+        cardSlot.innerHTML = `
+          <div class="ph-empty">
+            <div class="ph-empty-title">No fluff — only heavy terms</div>
+            <div class="ph-empty-sub">
+              Works seamlessly with <strong>CC captions</strong> or <strong>Mic mode</strong>. Highlight or type any tough word anytime.
+            </div>
+          </div>
+        `;
+      }
+    }
 
-    panelEl.querySelectorAll(".ph-live-word").forEach((el) => {
-      el.addEventListener("click", () => {
-        const word = el.getAttribute("data-lookup");
-        if (word) handleManualLookup(word);
-      });
-    });
+    // Recent chips slot
+    const recentSlot = panelEl.querySelector(".ph-recent-slot");
+    if (recentSlot) {
+      if (recentEntries.length) {
+        recentSlot.innerHTML = `
+          <div class="ph-recent-section">
+            <div class="ph-recent-label">Session history (${recentEntries.length})</div>
+            <div class="ph-chips">
+              ${recentEntries
+                .map((item) => {
+                  const active = currentEntry && item.term.toLowerCase() === currentEntry.term.toLowerCase();
+                  return `<button type="button" class="ph-chip ${active ? "is-active" : ""}" data-term="${escapeHtml(item.term)}">${escapeHtml(item.term)}</button>`;
+                })
+                .join("")}
+            </div>
+          </div>
+        `;
+        recentSlot.querySelectorAll(".ph-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const term = chip.getAttribute("data-term");
+            const found = recentEntries.find((e) => e.term === term);
+            if (found) {
+              currentEntry = found;
+              renderPanel();
+            }
+          });
+        });
+      } else {
+        recentSlot.innerHTML = "";
+      }
+    }
+
+    // Footer status
+    const statusEl = panelEl.querySelector(".ph-status");
+    if (statusEl) {
+      const modeText = isVoiceListening && hasFreshCaptions ? "CC + Mic" : isVoiceListening ? "Mic" : "CC";
+      statusEl.innerHTML = `
+        <span>${Object.keys(dictionaryMap).length} terms cached</span>
+        <span>${modeText} · ${diffLabel}</span>
+      `;
+    }
   }
 
   function setEnabled(nextState) {
@@ -940,6 +1280,8 @@
       if (!enabled) setEnabled(true);
       const listening = toggleVoiceListening();
       sendResponse({ ok: true, listening });
+    } else if (message.type === "PODHELP_GET_VOICE_STATUS") {
+      sendResponse({ ok: true, listening: isVoiceListening });
     } else if (message.type === "PODHELP_DEMO_TERM") {
       const sample = message.entry || dictionaryMap["paradigm shift"] || Object.values(dictionaryMap)[0];
       if (sample) {
@@ -958,9 +1300,12 @@
 
   (async () => {
     await loadDictionary();
-    const state = await chrome.storage.local.get(["enabled", "autoLookup", "difficulty"]);
+    const state = await chrome.storage.local.get(["enabled", "autoLookup", "difficulty", "panelPos"]);
     autoLookup = state.autoLookup !== false;
     difficulty = state.difficulty || "heavy";
+    if (state.panelPos && typeof state.panelPos.right === "number" && typeof state.panelPos.top === "number") {
+      savedPanelPos = state.panelPos;
+    }
     if (state.enabled) setEnabled(true);
   })();
 })();
