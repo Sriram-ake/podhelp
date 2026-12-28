@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "PodHelp — Live Podcast Terminology Translator",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Live terminology translator for YouTube & podcasts. Explains heavy jargon via CC or Mic in simple English & saves terms.",
   "permissions": [
     "storage",
@@ -11,9 +11,7 @@
   "host_permissions": [
     "https://api.dictionaryapi.dev/*",
     "https://en.wikipedia.org/*",
-    "https://en.wiktionary.org/*",
-    "http://*/*",
-    "https://*/*"
+    "https://en.wiktionary.org/*"
   ],
   "background": {
     "service_worker": "background.js"
@@ -40,9 +38,7 @@
         "https://open.spotify.com/*",
         "https://podcasts.apple.com/*",
         "https://play.pocketcasts.com/*",
-        "https://vimeo.com/*",
-        "http://*/*",
-        "https://*/*"
+        "https://vimeo.com/*"
       ],
       "js": ["content/content.js"],
       "run_at": "document_idle"
